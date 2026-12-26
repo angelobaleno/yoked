@@ -95,14 +95,16 @@ button:focus-visible{outline:4px solid currentColor;outline-offset:-14px}
 .can::before{content:"";position:absolute;left:-7%;right:-7%;bottom:-14px;height:34px;background:url(a/flavor/shadow.png) center/100% 100%}
 .line figcaption{font-size:clamp(14px,1.15vw,20px);line-height:1.15;width:min-content;min-height:2.3em}
 
-/* 10 merch: each piece slides over the last */
+/* 10 merch: the drop. Each screen slides over the last */
 #merch{height:auto;overflow:visible;min-height:0}
-.piece{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:2vh;padding:5vh 5vw;overflow:clip}
-.piece img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;grid-area:1/1}
-.piece .box{display:grid;place-items:center;width:100%;height:100%;min-height:0;container-type:size}
-.piece .box img{width:min(100cqw,calc(100cqh*var(--ar)));max-width:none;max-height:none}
-.piece p{display:grid;justify-items:center;gap:.4em}
-.piece b,.cap b{font:400 clamp(26px,3vw,52px)/1 AB,Arial Black,sans-serif;letter-spacing:-.03em}
+.drop{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:clip;text-align:center}
+.drop.open{display:grid;place-items:center;background:var(--k) url(a/merch/tone.svg) center/900px}
+.drop.open h3{font:400 min(15.5vw,34vh)/1 AB,Arial Black,sans-serif;letter-spacing:-.04em;color:var(--w)}
+.rail{--u:min(1vh,.54vw);display:grid;grid-template-columns:1fr auto 1fr;column-gap:calc(var(--u)*6);grid-template-rows:1fr auto auto;row-gap:3vh;padding:5vh 3vw}
+.rail figure{display:grid;grid-template-rows:subgrid;grid-row:1/3;justify-items:center;align-items:center}
+.rail img{height:calc(var(--h)*var(--u));width:auto}
+.rail figcaption{font:400 clamp(17px,1.5vw,28px)/1.1 AB,Arial Black,sans-serif;letter-spacing:-.025em}
+.rail>p{grid-column:1/-1}
 
 /* 11 ending */
 #end{height:auto;min-height:0;overflow:visible}
@@ -131,7 +133,12 @@ button:focus-visible{outline:4px solid currentColor;outline-offset:-14px}
  .line figure{--h:min(calc(var(--r)*1.85vw),calc(var(--r)*1.15vh));gap:1.6vh}
  #end .panel{inset:30vh 5vw}
  #end .panel img{width:74vw}
- .piece .box{height:64vh}
+ .drop.open{background-size:640px}
+ .rail{--u:min(.56vh,.8vw);grid-template:auto auto auto auto auto/1fr 1fr;align-content:space-evenly;column-gap:0;row-gap:1.4vh;padding:3vh 4vw}
+ .rail figure{grid-row:1/3}
+ .rail figure:nth-child(2){--u:min(.56vh,1vw);grid-row:3/5;grid-column:1/-1}
+ .rail figure:nth-child(3){grid-column:2}
+ .rail>p{grid-row:5}
 }
 
 /* motion: armed only by script, so everything shows without it */
@@ -229,8 +236,9 @@ $('.row').innerHTML=ranks.map((r,i)=>`<li><div class="egg">${rank(i)}</div><span
 $('.line').innerHTML=[['Cinnamon Roll','ryse',972,46,508,28],['Cherry Blossom','cherry',923,118,364,29],['Chocolate Katana','axe',936,34,532,28],['Lightning Lemonade','monster',896,122,356,29],['Blue Shuriken','shuriken',923,116,368,29],['French Toast','bum',925,38,524,28]]
 .map(([n,f,ph,ox,vw,r],i)=>`<figure style="--i:${[2,1,0,0,1,2][i]};--ph:${ph};--ox:${ox};--vw:${vw};--r:${r}"><div class="can"><img src="a/flavor/${f}.webp" alt="" width="600" height="${ph}"></div><figcaption>${n}</figcaption></figure>`).join('');
 
-$('#merch').insertAdjacentHTML('beforeend',[['Hoodie','hoodie','w',1472,2000],['Oversized tee','tee','k',1491,1555],['Shaker','shaker','w',814,1808],['Belt and straps','belt','y',1711,1190],['Gym bag','bag','w',2059,1239]]
-.map(([n,f,c,w,h])=>`<div class="piece ${c}"><div class="box" style="--ar:${w/h}"><img src="a/merch/${f}.webp" alt="${n} with the Yoked branding" width="${w}" height="${h}"></div><p><b>${n}</b><span>Concept design</span></p></div>`).join(''));
+// name, image, width, height, height on the page
+$('#merch').insertAdjacentHTML('beforeend','<div class="drop open"><h3>Blackout</h3></div>'+[['w',['Hoodie','hoodie',1390,1653,66],['Training set','set',512,2023,78],['Oversized tee','tee',1446,1446,57]],['y',['Tank','tank',889,1739,72],['Long sleeve','top',1312,1506,68],['Shorts','shorts',1264,1211,47]],['w',['Shaker','shaker',704,1765,56],['Gym bag','bag',1539,1189,49],['Lifting belt','belt',1673,736,20]]]
+.map(([c,...g])=>`<div class="drop rail ${c}">${g.map(([n,f,w,h,z])=>`<figure><img src="a/merch/${f}.webp" alt="Black ${n.toLowerCase()} with the Yoked pattern printed dark on black and a small yellow egg" width="${w}" height="${h}" style="--h:${z}"><figcaption>${n}</figcaption></figure>`).join('')}<p>Concept designs</p></div>`).join(''));
 
 for(const b of $$('#colors button')){b.setAttribute('aria-label',`Copy ${$('b',b).textContent} ${b.dataset.c}`);b.onclick=async()=>{const s=$('span',b);try{await navigator.clipboard.writeText(b.dataset.c);s.textContent='Copied'}catch{return}setTimeout(()=>s.textContent=b.dataset.c,1200)}}
 

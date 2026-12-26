@@ -9,37 +9,55 @@ const sm=x=>x*x*x*(x*(6*x-15)+10),out=x=>1-(1-x)**4,lerp=(a,b,x)=>a+(b-a)*x;
 // logo shapes: 0 sticker edge, 1 ink, 2 shell + eyes, 3 mask, 4-6 the word
 const L=LOGO.map(P),shell=P(subs(LOGO[2])[0]),eyes=P(subs(LOGO[2]).slice(1).join('')),R=EGG.map(P);
 const midX=d=>{const n=d.match(/-?[\d.]+/g).map(Number);let a=1e9,b=-1e9;for(let i=0;i<n.length;i+=2){a=Math.min(a,n[i]);b=Math.max(b,n[i])}return[a,b]};
+const box=(x,y,w,h)=>{const p=new Path2D;p.rect(x,y,w,h);return p};
+const side=P('M364 317H378.5V300.5H391.5V262H510V450H377V413H364Z'),rimClip=P('M369 315.5H377V299H390V262H510V450H375.5V414.5H362.5V389H369Z'),inkClip=P('M363 316H510V450H359V389H363Z'),rest=new Path2D;rest.rect(-60,20,700,600);rest.addPath(side);
+const knot=P('M363 317H380V250H540V440H377.5V388.5H363Z'),knotEdge=P('M363 300H380V255H540V450H376.5V411H363Z');
 const letters=subs(LOGO[4]).map(d=>{const[a,b]=midX(d);const mine=i=>P(subs(LOGO[i]).filter(e=>{const[p,q]=midX(e);return(p+q)/2>a&&(p+q)/2<b}).join(''));return{x:(a+b)/2,p:[4,5,6].map(mine)}}).sort((a,b)=>b.x-a.x);
 // egg outline, middle of the ink band
 const bez=[[[-20.6,580],[-20.6,262],[179.4,0],[391.4,0]],[[391.4,0],[603.4,0],[803.4,262],[803.4,580]],[[803.4,580],[803.4,812],[619.4,1000],[391.4,1000]],[[391.4,1000],[163.4,1000],[-20.6,812],[-20.6,580]]];
-const O=[];for(const[a,b,d,e]of bez)for(let i=0;i<80;i++){const t=i/80,u=1-t,f=k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*d[k]+t*t*t*e[k],g=k=>u*u*(b[k]-a[k])+2*u*t*(d[k]-b[k])+t*t*(e[k]-d[k]),h=Math.hypot(g(0),g(1));O.push([f(0)-g(1)/h*18.5,f(1)+g(0)/h*18.5])}
+const O=[],Q=[];for(const[a,b,d,e]of bez)for(let i=0;i<80;i++){const t=i/80,u=1-t,f=k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*d[k]+t*t*t*e[k],g=k=>u*u*(b[k]-a[k])+2*u*t*(d[k]-b[k])+t*t*(e[k]-d[k]),h=Math.hypot(g(0),g(1));Q.push([f(0),f(1)]);O.push([f(0)-g(1)/h*18.5,f(1)+g(0)/h*18.5])}
 const near=(x,y)=>{let b=0,m=1e9;O.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<m){m=d;b=i}});return b};
-const arc=(i,j)=>{const r=[];for(let k=i;;k=(k+1)%O.length){r.push(O[k]);if(k===j)return r}};
-const iL=near(0,385),iR=near(790,385),a1=near(20,760),a2=near(345,985),a3=near(770,745);
-const B=[O[iL],[95,302],[165,330],[245,362],[322,302],[392,402],[474,312],[545,368],[620,308],[695,334],O[iR]];
+const arc=(i,j)=>{const r=[];for(let k=i;;k=(k+1)%Q.length){r.push(Q[k]);if(k===j)return r}};
+const iL=near(18,338),iR=near(764,338),a1=near(20,760),a2=near(345,985),a3=near(770,745);
+const B=[O[iL],[118,364],[176,318],[240,374],[301,300],[383,404],[436,336],[536,394],[639,314],[694,366],O[iR]];
 const p1=[212,560],p2=[398,668],p3=[590,545];
 const E={bp:[B[3],[222,425],[262,482],p1],pa:[p1,[150,612],[118,690],O[a1]],pq:[p1,[285,588],[312,652],p2],qb:[p2,[362,770],[408,842],O[a2]],sq:[p3,[520,582],[478,664],p2],bs:[B[7],[574,430],[548,486],p3],sr:[p3,[662,602],[690,694],O[a3]]};
 const rv=a=>[...a].reverse(),j=(...a)=>a.flat();
 // each piece: outer arc then broken edge
 const pieces=[
- {o:arc(a1,iL),i:j(B.slice(0,4),E.bp,E.pa),v:[-1050,-760],w:-3.2},
- {o:arc(iR,a3),i:j(rv(E.sr),rv(E.bs),B.slice(7)),v:[1080,-820],w:3},
- {o:arc(a2,a1),i:j(rv(E.pa),E.pq,E.qb),v:[-620,-120],w:-2.1},
- {o:arc(a3,a2),i:j(rv(E.qb),rv(E.sq),E.sr),v:[660,-60],w:2.3},
- {o:[],i:j(B.slice(3,8),E.bs,E.sq,rv(E.pq),rv(E.bp)),v:[60,-260],w:.8,z:.9}];
-[[95,302,-1500,-900,[[-30,-14],[8,-26],[34,2],[-6,22]]],[322,302,-620,-1750,[[-26,-20],[20,-24],[30,14],[2,30],[-22,10]]],[474,312,700,-1650,[[-22,-12],[14,-20],[24,12],[-12,18]]],[695,334,1560,-960,[[-32,-6],[-4,-28],[30,-10],[18,24],[-18,18]]],[590,545,1500,-250,[[-20,-16],[22,-8],[10,20],[-16,12]]]].forEach(([x,y,vx,vy,q],n)=>pieces.push({o:[],i:q.map(p=>[x+p[0],y+p[1]]),v:[vx,vy],w:(n%2?1:-1)*(4+n),chip:1}));
+ {o:arc(a1,iL),i:j(B.slice(0,4),E.bp,E.pa),v:[-1150,-860],w:-3.2},
+ {o:arc(iR,a3),i:j(rv(E.sr),rv(E.bs),B.slice(7)),v:[1180,-900],w:3},
+ {o:arc(a2,a1),i:j(rv(E.pa),E.pq,E.qb),v:[-640,300],w:-2.1},
+ {o:arc(a3,a2),i:j(rv(E.qb),rv(E.sq),E.sr),v:[690,340],w:2.3},
+ {o:[],i:j(B.slice(3,8),E.bs,E.sq,rv(E.pq),rv(E.bp)),v:[60,-300],w:.8,z:.9}];
+[[118,364,-1100,-1900,[[-30,-14],[8,-26],[34,2],[-6,22]]],[301,300,-950,-2200,[[-26,-20],[20,-24],[30,14],[2,30],[-22,10]]],[436,336,1050,-2250,[[-22,-12],[14,-20],[24,12],[-12,18]]],[694,366,1150,-1950,[[-32,-6],[-4,-28],[30,-10],[18,24],[-18,18]]]].forEach(([x,y,vx,vy,q],n)=>pieces.push({o:[],i:q.map(p=>[x+p[0],y+p[1]]),v:[vx,vy],w:(n%2?1:-1)*(4+n),chip:1}));
 const path=(a,close)=>{const p=new Path2D;a.forEach((q,i)=>i?p.lineTo(...q):p.moveTo(...q));if(close)p.closePath();return p};
-for(const p of pieces){const all=j(p.o,p.i);p.c=[0,1].map(k=>all.reduce((s,q)=>s+q[k],0)/all.length);p.all=path(all,1);p.out=p.o.length&&path(p.o);p.in=path(p.i,p.chip||!p.o.length)}
-// cracks grow with a thin tip
-const line=(a)=>{const r=[];let s=0;for(let i=1;i<a.length;i++){const[p,q]=[a[i-1],a[i]],d=Math.hypot(q[0]-p[0],q[1]-p[1]);for(let k=0;k<d;k+=6){r.push([lerp(p[0],q[0],k/d),lerp(p[1],q[1],k/d),s+k])}s+=d}r.push([...a.at(-1),s]);r.len=s;return r};
-const main=line(rv(B)),down=[E.bp.concat(E.pa),E.bs.concat(E.sr)].map(line),low=[E.pq,E.sq].map(line),last=line(E.qb);
-const grow=(l,g,w=20)=>{if(g<=0)return;const S=g*(l.len+130);c.beginPath();const A=[],Z=[];for(let i=0;i<l.length;i++){const[x,y,s]=l[i];const h=w/2*clamp((S-s)/130);if(h<=0)break;const n=l[Math.min(i+1,l.length-1)],m=l[Math.max(i-1,0)],dx=n[0]-m[0],dy=n[1]-m[1],d=Math.hypot(dx,dy)||1;A.push([x-dy/d*h,y+dx/d*h]);Z.push([x+dy/d*h,y-dx/d*h])}
- j(A,rv(Z)).forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.fillStyle=K;c.fill()};
+for(const p of pieces){const all=j(p.o,p.i);p.c=[0,1].map(k=>all.reduce((s,q)=>s+q[k],0)/all.length);p.all=path(all,1);p.out=p.o.length&&path(p.o);p.in=path(p.i,!p.o.length)}
+// a crack is one closed shape: sharp corners, even width, thin tip while it is still growing
+const TIP=110,line=(a,ends=0)=>{let s=0;const r=a.map((p,i)=>[...p,s+=i&&Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])]);r.len=s;r.end=ends;return r};
+const main=line(rv(B)),down=[E.bp.concat(E.pa.slice(1)),E.bs.concat(E.sr.slice(1))].map(a=>line(a)),low=[E.pq,E.sq].map(a=>line(a)),last=line(E.qb);
+const grow=(l,g)=>{if(g<=0)return;const S=g*(l.len+TIP),cuts=[S-TIP,S].filter(v=>v>0&&l.every(q=>Math.abs(q[2]-v)>.5)&&v<l.len),p=[];
+ for(let i=0;i<l.length;i++){if(i)for(const v of cuts)if(v>l[i-1][2]&&v<l[i][2]){const f=(v-l[i-1][2])/(l[i][2]-l[i-1][2]);p.push([lerp(l[i-1][0],l[i][0],f),lerp(l[i-1][1],l[i][1],f),v])}if(l[i][2]<=S)p.push(l[i])}
+ if(p.length<2)return;const A=[],Z=[],un=(a,b)=>{const x=b[0]-a[0],y=b[1]-a[1],d=Math.hypot(x,y)||1;return[-y/d,x/d]};
+ p.forEach((q,i)=>{const h=10*clamp((S-q[2])/TIP),a=i?un(p[i-1],q):un(q,p[1]),b=i<p.length-1?un(q,p[i+1]):a,x=a[0]+b[0],y=a[1]+b[1],m=2*h/(x*x+y*y);A.push([q[0]+x*m,q[1]+y*m]);Z.push([q[0]-x*m,q[1]-y*m])});
+ fill(path(A.concat(rv(Z)),1),K);
+ const e=l.at(-1),h=10*clamp((S-l.len)/TIP);if(h>0){const r=new Path2D;r.arc(e[0],e[1],h,0,7);fill(r,K)}};
+// left crack: the logo's own shape, as pairs of points either side, so it can grow
+const LC=[[72.6,153.8,65.2,161.4],[77.38,161.41,70.75,169.66],[83.86,171.68,79.2,182.19],[105.12,169.76,97.73,179.22],[110.35,202.64,102.91,211.33],[136.22,203.17,131.66,210.94],[145.39,218.4,142,222.6],[152.4,234.22,152.4,234.22]];
+const LM=line(LC.map(q=>[(q[0]+q[2])/2,(q[1]+q[3])/2]));
+const left=g=>{if(g<=0)return;const S=g*(LM.len+45),A=[],Z=[];for(let i=0;i<LC.length;i++){let q=LC[i],s=LM[i][2],stop=0;if(s>S){const f=(S-LM[i-1][2])/(s-LM[i-1][2]);q=q.map((v,k)=>lerp(LC[i-1][k],v,f));s=S;stop=1}
+  const f=clamp((S-s)/45),x=(q[0]+q[2])/2,y=(q[1]+q[3])/2;A.push([lerp(x,q[0],f),lerp(y,q[1],f)]);Z.push([lerp(x,q[2],f),lerp(y,q[3],f)]);if(stop)break}
+ fill(path(A.concat(rv(Z)),1),K)};
+// right crack: starts as the base egg's and settles into the logo's before the shell breaks
+const nums=d=>d.match(/-?[\d.]+/g).map(Number),RA=nums(EGG[2].match(/L533\.2.*?L574\.9 113\.2/)[0]),LA=nums(subs(LOGO[2])[0].match(/L258\.34.*?L278\.88 134\.96/)[0]).map((v,i)=>(v-(i%2?80:2.4))/.48);
+const RT=[539.5,86.2],LT=[271.49,129.2].map((v,i)=>(v-(i?80:2.4))/.48),SH=EGG[2].match(/L533\.2.*?L574\.9 113\.2/)[0].replace(/[^LC]/g,'');
+const inner=P(EGG[2].replace(/L533\.2.*?L574\.9 113\.2/,'Q558 98.5 574.9 113.2'));
+const right=g=>{const n=RA.map((v,i)=>lerp(v,LA[i],g)),r=new Path2D,a=RT.map((v,i)=>lerp(v,LT[i],g));let i=0;r.moveTo(a[0]+14,a[1]-22);r.lineTo(...a);for(const m of SH){const k=m==='L'?2:6,p=n.slice(i,i+=k);m==='L'?r.lineTo(...p):r.bezierCurveTo(...p)}const z=n.slice(-2);r.lineTo(z[0]+14,z[1]-22);r.closePath();fill(r,K)};
 const fill=(p,col)=>{c.fillStyle=col;c.fill(p,'evenodd')};
-const egg=()=>{fill(R[0],W);fill(R[1],K);fill(R[2],W)};
+const egg=g=>{fill(R[0],W);fill(R[1],K);fill(inner,W);right(g)};
 const toEgg=()=>c.transform(.48,0,0,.48,2.4,80);
 const stroke=(p,w,col)=>{c.lineWidth=w;c.strokeStyle=col;c.stroke(p)};
-const CX=190.3,CY=320.27,X=377,AX=X,AY=341;
+const CX=190.3,CY=320.27,AX=368,AY=352;
 let w=0,h=0,d=1;
 const size=()=>{const r=cv.getBoundingClientRect();w=opt.w||r.width;h=opt.h||r.height;d=opt.d||Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*d);cv.height=Math.round(h*d)};
 const draw=t=>{
@@ -54,33 +72,41 @@ const draw=t=>{
  let k=out(seg(t,0,.75))*(1-.06*sm(seg(t,2.35,T)));
  if(q>=0)k=1+Math.exp(-9*q)*(-.06+2.1*q)*(1-sm(seg(t,3.7,4.3)));
  c.translate(CX,CY);c.scale(k,k);c.translate(-CX,-CY);
- if(q<0){
+ if(q<=0){
   const rock=(a,b,n,g)=>{const u=seg(t,a,b);return g*Math.sin(2*Math.PI*n*u)*Math.sin(Math.PI*u)**2};
   const r=rock(.9,1.65,1,.13)+rock(1.7,2.75,2,.12);
   c.translate(CX,560);c.rotate(r);c.translate(-CX,-560);
-  c.save();toEgg();egg();c.restore();
-  const g=sm(seg(t,1.0,1.4));
-  if(g>0){c.save();c.save();toEgg();const u=c.getTransform();c.restore();const cl=new Path2D;cl.arc(74,168,g*112,0,7);c.clip(cl);c.setTransform(u);c.clip(path(O,1));c.translate(-5,-166.667);c.scale(1/.48,1/.48);fill(shell,W);const box=v=>{const b=new Path2D;b.rect(40-v,150-v,125+2*v,100+2*v);c.clip(b)};c.save();box(0);fill(L[1],K);c.restore();box(3);fill(shell,W);c.restore()}
+  c.save();toEgg();egg(sm(seg(t,1,2.7)));c.restore();
+  left(sm(seg(t,1,1.5)));
   c.save();toEgg();c.clip(R[1]);
-  grow(main,sm(seg(t,1.65,2.2)));down.forEach((l,i)=>grow(l,sm(seg(t,1.98+i*.07,2.5+i*.07))));low.forEach((l,i)=>grow(l,sm(seg(t,2.2+i*.05,2.6+i*.05))));grow(last,sm(seg(t,2.35,2.75)));
+  grow(main,sm(seg(t,1.65,2.2)));down.forEach((l,i)=>grow(l,sm(seg(t,1.98+i*.07,2.5+i*.07))));low.forEach((l,i)=>grow(l,sm(seg(t,2.24+i*.04,2.54+i*.04))));grow(last,sm(seg(t,2.5,2.77)));
   c.restore();
  }else{
   // the base egg is a hair wider than the logo: its dome shrinks away behind the real one
   const u=out(seg(q,0,.3));
-  if(u<1){c.save();toEgg();c.translate(391.4,500);c.scale(1-.07*u,1-.07*u);c.translate(-391.4,-500);const top=new Path2D;top.rect(-80,-60,945,460);c.clip(top);fill(R[0],W);fill(R[1],K);c.restore()}
-  const e=out(seg(q,.1,.6)),half=(a,b)=>{const r=new Path2D;r.rect(a,0,b-a,640);c.clip(r)};
-  const art=()=>{for(let i=0;i<4;i++)fill(L[i],[W,K,W,Y][i])};
-  if(e<1){if(e>0){c.save();c.translate(AX,AY);c.scale(e,e);c.translate(-AX,-AY);half(X-14,500);art();c.restore()}
-   c.save();half(-40,X);art();c.restore()}else art();
+  if(u<1){c.save();toEgg();c.translate(391.4,500);c.scale(1-.07*u,1-.07*u);c.translate(-391.4,-500);const top=new Path2D;top.rect(-80,-60,945,460);fill(R[0],W);c.clip(top);fill(R[1],K);c.restore()}
+  const e=out(seg(q,.14,.64)),art=()=>{for(let i=0;i<4;i++)fill(L[i],[W,K,W,Y][i])};
+  const spring=()=>{c.translate(AX,AY);c.scale(e,e);c.translate(-AX,-AY)};
+  if(e>.1&&e<1){c.save();spring();c.clip(knotEdge);fill(L[0],W);c.restore()}
+  // until the shell has let go, the chin stays inside the egg's own edge
+  c.save();if(q<.3){const g=1+q*q;toEgg();c.translate(391.4,500);c.scale(g,g);c.translate(-391.4,-500);c.clip(R[0]);c.translate(391.4,500);c.scale(1/g,1/g);c.translate(-391.4,-500);c.translate(-5,-166.667);c.scale(1/.48,1/.48)}
+  if(e<1){
+   c.save();c.clip(rest,'evenodd');art();c.restore();
+   // the strip under the knot is the head's other side, mirrored
+   for(const[clip,i,col]of[[rimClip,0,W],[inkClip,1,K]]){c.save();c.clip(clip);c.translate(380.6,0);c.scale(-1,1);fill(L[i],col);c.restore()}
+  }else art();
+  c.restore();
+  if(e>.1&&e<1){c.save();spring();c.clip(knot);fill(L[1],K);fill(L[3],Y);c.restore()}
   const o=sm(seg(q,.42,.68));
   if(o<1){c.save();const y=329,lid=new Path2D;lid.rect(50,275,280,y-275-o*51);lid.rect(50,y+o*36,280,60);c.clip(lid);fill(eyes,K);stroke(eyes,3,K);c.restore()}
   // shell pieces
   c.save();toEgg();
-  if(q<1.5)for(const p of pieces){const f=(1-Math.exp(-1.1*q))/1.1,x=p.v[0]*f,y=p.v[1]*f+2500*q*q,s=1+(p.z||0)*q;if(p.c[1]+y>2600)continue;
-   c.save();c.translate(p.c[0]+x,p.c[1]+y);c.rotate(p.w*q);const n=p.chip?out(seg(q,0,.1))*s:s;c.scale(n,n);c.translate(-p.c[0],-p.c[1]);
-   if(p.chip){stroke(p.all,46,W);stroke(p.all,20,K);fill(p.all,W)}
-   else{const edge=out(seg(q,0,.12));if(p.out){c.lineCap='butt';stroke(p.out,85,W);c.lineCap='round'}stroke(p.all,20+44*edge,W);fill(p.all,W);if(p.out)stroke(p.out,37,K);stroke(p.in,20,K)}
-   c.restore()}
+  // all the sticker edges go down first, then the pieces, so no edge covers a neighbour's line
+  if(q<1.5){const edge=out(seg(q,0,.1)),rimmed=out(seg(q,0,.05)),fly=pieces.map(p=>{const f=(1-Math.exp(-1.1*q))/1.1,s=1+(p.z||0)*q;return{p,x:p.c[0]+p.v[0]*f,y:p.c[1]+p.v[1]*f+2500*q*q,n:p.chip?out(seg(q,0,.1))*s:s}}).filter(f=>f.y<2600);
+   const each=(l,fn)=>l.forEach(({p,x,y,n})=>{c.save();c.translate(x,y);c.rotate(p.w*q*(p.chip?1:Math.min(1.1,.3+1.8*q)));c.scale(n,n);c.translate(-p.c[0],-p.c[1]);fn(p);c.restore()});
+   const rim=p=>{if(p.out){c.lineCap='butt';stroke(p.out,50,W);c.lineCap='round'}stroke(p.all,Math.max(.01,50*rimmed),W)};
+   const body=p=>{fill(p.all,W);c.clip(p.all);c.lineJoin='miter';if(p.out)stroke(p.out,74,K);stroke(p.in,20+16*edge,K);c.lineJoin='round'};
+   const big=fly.filter(f=>!f.p.chip),chips=fly.filter(f=>f.p.chip);each(big,rim);each(big,body);each(chips,p=>{stroke(p.all,50,W);stroke(p.all,20,K);fill(p.all,W)})}
   c.restore();
  }
  c.restore();
