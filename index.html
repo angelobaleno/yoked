@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yoked</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="a/rank/2-shinobi.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:AB;src:url(a/ArchivoBlack.ttf);font-display:block}
+@font-face{font-family:Archivo;src:url(a/Archivo.ttf);font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--k:#1d1a19;--w:#f5ece0;--y:#ffb005;--out:cubic-bezier(.16,1,.3,1);scrollbar-color:var(--y) var(--k)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--k)}
+body{font:700 clamp(17px,1.25vw,22px)/1.2 Archivo,Arial,sans-serif;color:var(--k);background:var(--k);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--k);color:var(--y)}
+img{display:block;height:auto}
+h2{font:400 clamp(20px,1.9vw,34px)/1.1 AB,Arial Black,sans-serif;letter-spacing:-.025em}
+.hide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+section{position:relative;height:100vh;height:100svh;min-height:520px;overflow:clip}
+.k{background:var(--k);color:var(--w)}.w{background:var(--w)}.y{background:var(--y)}
+.mid{display:grid;place-items:center;align-content:center}
+.pat{position:absolute;inset:-900px 0 0;background:url(a/pattern.svg) center top/900px;will-change:transform}
+
+/* 1 four posters */
+#posters{display:grid;grid-template-rows:39fr 61fr}
+#posters h1{display:grid;place-items:center;container-type:size}
+#posters h1 img{width:min(88cqw,226cqh);max-width:1300px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);overflow:clip}
+.four>div{container-type:size;display:grid;place-items:center;overflow:clip;position:relative}
+.four .pat{inset:0;background-size:900px;background-position:-120px -60px}
+.aa{font:400 min(54cqw,40cqh)/1 AB,Arial Black,sans-serif;letter-spacing:-.035em;text-align:center}
+.aa small{display:block;font-size:.2em;line-height:1.1;letter-spacing:-.025em;margin-top:.55em}
+.six{display:grid;grid-template-columns:repeat(2,min(34cqw,25cqh));gap:min(6cqh,8cqw) min(11cqw,9cqh)}
+.six img{width:100%}
+
+/* 2 logo */
+#logo::before{content:"";position:absolute;inset:0;background:var(--y)}
+#logo img{position:relative;width:min(72vw,1240px,200vh)}
+#logo button{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+#logo button:focus-visible{outline:4px solid var(--k);outline-offset:-12px}
+#logo canvas{display:block;width:100%;height:100%}
+
+/* 3 colors */
+#colors{display:grid;grid-template-columns:repeat(3,1fr)}
+#colors button{border:0;font:inherit;color:inherit;cursor:pointer;padding:0 0 clamp(28px,6vh,72px);display:grid;align-content:end;justify-items:center;gap:.35em}
+#colors b{font:400 clamp(26px,3.4vw,64px)/1 AB,Arial Black,sans-serif;letter-spacing:-.03em}
+button:focus-visible{outline:4px solid currentColor;outline-offset:-14px}
+
+/* 4 name */
+#name{gap:clamp(24px,7vh,80px)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,6vw,120px);padding:0 6vw}
+.three figure{display:grid;justify-items:center;gap:clamp(14px,3.5vh,40px)}
+.three img{width:min(21vw,40vh)}
+.three figcaption{font:400 clamp(28px,4.2vw,80px)/1 AB,Arial Black,sans-serif;letter-spacing:-.03em}
+
+/* 6 font */
+#font{gap:clamp(18px,5vh,56px);text-align:center}
+#font p{font-family:AB,Arial Black,sans-serif;font-weight:400;letter-spacing:-.035em;line-height:.8}
+#font .big{font-size:min(44vw,52vh)}
+#font .abc{font-size:min(6.1vw,8.4vh);line-height:1.12;letter-spacing:-.025em}
+#font .abc span{display:block}
+
+/* 7 symbols */
+#symbols{display:grid;grid-template:repeat(3,1fr)/repeat(6,1fr);padding:2.5vh 2.5vw}
+#symbols div{display:grid;place-items:center;container-type:size}
+#symbols img{width:min(74cqw,80cqh)}
+
+/* 8 ranks */
+#ranks{height:auto;overflow:visible;min-height:0}
+#ranks .pin{height:100vh;height:100svh;min-height:520px;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:4vh 4vw 5vh}
+.stage{display:none}
+.row{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,1fr);width:min(100%,1200px);gap:1.5vw;align-self:center;grid-row:1/-1}
+.row li{display:grid;justify-items:center;gap:.6em}
+.egg{position:relative;width:100%;aspect-ratio:1}
+.egg img{position:absolute;left:0;top:0;width:100%}
+.egg img.sm{left:5.087%;top:14.39%;width:89.83%}
+.js #ranks{height:420vh}
+.js #ranks .pin{position:sticky;top:0}
+.js .stage{display:grid;justify-items:center;gap:1.5vh}
+.js .stage .egg{width:min(78vw,56vh)}
+.js .stage .egg img{opacity:0}.js .stage .egg img.on{opacity:1}
+.js .stage p{font:400 clamp(40px,6.4vw,112px)/1 AB,Arial Black,sans-serif;letter-spacing:-.035em}
+.js .row{width:min(100%,760px);grid-row:auto}
+.js .row li{gap:0}.js .row span{position:absolute;clip-path:inset(50%)}
+.js .row .egg{opacity:0;transform:translateY(30%);transition:opacity .25s,transform .5s var(--out)}
+.js .row .on .egg{opacity:1;transform:none}
+
+/* 9 flavors */
+#flavors{display:grid;grid-template-rows:1fr auto;padding:6vh 3vw 5vh;text-align:center;justify-items:center;gap:4vh}
+.line{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;align-items:end;gap:min(2.4vw,40px);align-self:center}
+.line figure{display:grid;justify-items:center;gap:2.2vh;position:relative;--h:min(calc(var(--r)*1vw),calc(var(--r)*1.95vh))}
+.can{position:relative;height:var(--h);width:calc(var(--h)*var(--vw)/var(--ph));}
+.can img{position:absolute;bottom:0;height:var(--h);width:auto;max-width:none;left:calc(var(--h)*var(--ox)/var(--ph)*-1)}
+.can::before{content:"";position:absolute;left:-7%;right:-7%;bottom:-14px;height:34px;background:url(a/flavor/shadow.png) center/100% 100%}
+.line figcaption{font-size:clamp(14px,1.15vw,20px);line-height:1.15;width:min-content;min-height:2.3em}
+
+/* 10 merch: each piece slides over the last */
+#merch{height:auto;overflow:visible;min-height:0}
+.piece{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:2vh;padding:5vh 5vw;overflow:clip}
+.piece img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;grid-area:1/1}
+.piece .box{display:grid;place-items:center;width:100%;height:100%;min-height:0;container-type:size}
+.piece .box img{width:min(100cqw,calc(100cqh*var(--ar)));max-width:none;max-height:none}
+.piece p{display:grid;justify-items:center;gap:.4em}
+.piece b,.cap b{font:400 clamp(26px,3vw,52px)/1 AB,Arial Black,sans-serif;letter-spacing:-.03em}
+
+/* 11 ending */
+#end{height:auto;min-height:0;overflow:visible}
+#end .pin{position:relative;height:100vh;height:100svh;min-height:520px;overflow:clip}
+#end .panel{position:absolute;inset:16vh 14vw;background:var(--y);border:clamp(12px,1.6vw,28px) solid var(--k);display:grid;place-items:center}
+#end .panel img{width:min(56vw,1080px,150vh)}
+
+@media(max-width:760px){
+ #posters{grid-template-rows:30fr 70fr}
+ .four{grid-template:1fr 1fr/1fr 1fr}
+ .four .pat{background-size:560px}
+ #logo img{width:88vw}
+ #colors{grid-template:repeat(3,1fr)/1fr}
+ #colors button{padding:0;align-content:center}
+ #colors b{font-size:44px}
+ .three{grid-template-columns:1fr;gap:4.5vh}
+ .three figure{gap:1.4vh}
+ .three img{width:min(40vw,17vh)}
+ #name{gap:4vh}
+ #symbols{grid-template:repeat(6,1fr)/repeat(3,1fr)}
+ #font .abc{font-size:min(10.5vw,8vh)}
+ .pat{background-size:640px}
+ .row{grid-template-columns:repeat(3,1fr);gap:4vh 3vw}
+ .js .row{grid-template-columns:repeat(6,1fr);gap:2vw}
+ .line{grid-template-columns:repeat(3,auto);gap:3.5vh 5vw}
+ .line figure{--h:min(calc(var(--r)*1.85vw),calc(var(--r)*1.15vh));gap:1.6vh}
+ #end .panel{inset:30vh 5vw}
+ #end .panel img{width:74vw}
+ .piece .box{height:64vh}
+}
+
+/* motion: armed only by script, so everything shows without it */
+@keyframes up{from{transform:translateY(102%)}}
+@keyframes pop{0%{transform:scale(0)}100%{transform:none}}
+@keyframes slam{from{transform:translateY(-101%)}}
+@keyframes land{from{transform:translateY(-90vh)}}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+@keyframes line{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes slideL{from{transform:translateX(-110vw)}}
+@keyframes slideR{from{transform:translateX(110vw)}}
+@keyframes swap{from{transform:scale(1.09)}}
+@keyframes close{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+.js #posters .four>div{animation:up 1s var(--out) calc(.15s + var(--i)*.12s) backwards}
+.js .m:not(.on) *,.js .m:not(.on)::before{animation-play-state:paused!important}
+.js #logo.live img{opacity:0}
+.js #colors button{animation:slam .7s var(--out) calc(var(--i)*.16s) backwards}
+.js #name figure{animation:rise .8s var(--out) calc(.1s + var(--i)*.55s) backwards}
+.js #font .big{animation:land .9s var(--out) backwards}
+.js #font .abc span{animation:line .7s var(--out) calc(.55s + var(--i)*.14s) backwards}
+.js #symbols img{animation:pop .6s var(--out) calc(var(--i)*.05s) backwards}
+.js .line figure{animation:slideL 1.1s var(--out) calc(var(--i)*.09s) backwards}
+.js .line figure:nth-child(n+4){animation-name:slideR}
+.js .stage .egg img.on{animation:swap .45s var(--out)}
+.js #end .panel{animation:close 1s var(--out) .45s backwards}
+.js #end .panel img{animation:pop .7s var(--out) 1s backwards}
+</style>
+</head>
+<body>
+<main>
+<section id="posters" class="y">
+ <h1><img src="a/logo.svg" alt="Yoked" width="1503" height="511"></h1>
+ <div class="four">
+  <div class="k" style="--i:0"><div class="pat"></div></div>
+  <div class="w" style="--i:1"><p class="aa" aria-hidden="true">Aa<small>ABCDEFGHI<br>JKLMNOPQR<br>STUVWXYZ</small></p></div>
+  <div class="k" style="--i:2"><div class="six" data-sym="dumb cross yolk star bolt kettle"></div></div>
+  <div class="w" style="--i:3"><div class="six" data-rank></div></div>
+ </div>
+</section>
+
+<section id="logo" class="w mid m"><h2 class="hide">Logo</h2><img src="a/logo.svg" alt="The Yoked logo: a cracked egg in a yellow ninja mask beside the name" width="1503" height="511"><button aria-label="Play the logo animation again" hidden><canvas></canvas></button></section>
+
+<section id="colors" class="k m"><h2 class="hide">Colors</h2>
+ <button class="k" style="--i:0" data-c="#1d1a19"><b>Black</b><span>#1d1a19</span></button>
+ <button class="w" style="--i:1;color:var(--k)" data-c="#f5ece0"><b>White</b><span>#f5ece0</span></button>
+ <button class="y" style="--i:2;color:var(--k)" data-c="#ffb005"><b>Yellow</b><span>#ffb005</span></button>
+</section>
+
+<section id="name" class="w mid m"><h2>What the name means</h2>
+ <div class="three">
+  <figure style="--i:0"><img src="a/sym/dumb.svg" alt="Dumbbell" width="400" height="400"><figcaption>Strong</figcaption></figure>
+  <figure style="--i:1"><img src="a/sym/cross.svg" alt="Cross with a draped cloth" width="400" height="400"><figcaption>Yoke</figcaption></figure>
+  <figure style="--i:2"><img src="a/sym/yolk.svg" alt="Egg yolk" width="400" height="400"><figcaption>Yolk</figcaption></figure>
+ </div>
+</section>
+
+<section id="pattern" class="k"><h2 class="hide">Pattern</h2><div class="pat" data-drift></div></section>
+
+<section id="font" class="w mid m"><h2>Archivo Black</h2>
+ <p class="big" aria-hidden="true">Aa</p>
+ <p class="abc" aria-hidden="true"><span style="--i:0">ABCDEFGHI</span><span style="--i:1">JKLMNOPQR</span><span style="--i:2">STUVWXYZ</span></p>
+</section>
+
+<section id="symbols" class="k m"><h2 class="hide">Symbols</h2></section>
+
+<section id="ranks" class="w"><h2 class="hide">Ranks</h2>
+ <div class="pin"><div class="stage" aria-hidden="true"><div class="egg"></div><p></p></div><ul class="row"></ul></div>
+</section>
+
+<section id="flavors" class="y m"><div class="line"></div><h2 class="cap">Concept designs</h2></section>
+
+<section id="merch"><h2 class="hide">Merch</h2></section>
+
+<section id="end"><h2 class="hide">Yoked</h2>
+ <div class="pin k m"><div class="pat" data-drift></div><div class="panel"><img src="a/logo.svg" alt="Yoked" width="1503" height="511"></div></div>
+</section>
+</main>
+<script src="a/hatch.js"></script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const ranks=['Rookie','Shinobi','Striker','Ronin','Samurai','Shogun'];
+const rank=i=>`<img ${i<4?'class="sm"':''} src="a/rank/${i+1}-${ranks[i].toLowerCase()}.svg" alt="">`;
+const sym=n=>`<img src="a/sym/${n}.svg" alt="" width="300" height="300">`;
+$('[data-sym]').innerHTML=$('[data-sym]').dataset.sym.split(' ').map(sym).join('');
+$('[data-rank]').innerHTML=ranks.map((_,i)=>`<div class="egg">${rank(i)}</div>`).join('');
+
+const order=[7,2,12,9,4,15,0,10,5,17,13,3,8,14,1,11,16,6];
+$('#symbols').insertAdjacentHTML('beforeend','star dumb cross bolt kettle yolk plate mount blossom flame kunai katana crown petal shellA shellB star6 wave'.split(' ').map((n,i)=>`<div style="--i:${order[i]}">${sym(n)}</div>`).join(''));
+
+$('.stage .egg').innerHTML=ranks.map((_,i)=>rank(i)).join('');
+$('.row').innerHTML=ranks.map((r,i)=>`<li><div class="egg">${rank(i)}</div><span>${r}</span></li>`).join('');
+
+// name, image, picture height, left offset, visible width, size on the page
+$('.line').innerHTML=[['Cinnamon Roll','ryse',972,46,508,28],['Cherry Blossom','cherry',923,118,364,29],['Chocolate Katana','axe',936,34,532,28],['Lightning Lemonade','monster',896,122,356,29],['Blue Shuriken','shuriken',923,116,368,29],['French Toast','bum',925,38,524,28]]
+.map(([n,f,ph,ox,vw,r],i)=>`<figure style="--i:${[2,1,0,0,1,2][i]};--ph:${ph};--ox:${ox};--vw:${vw};--r:${r}"><div class="can"><img src="a/flavor/${f}.webp" alt="" width="600" height="${ph}"></div><figcaption>${n}</figcaption></figure>`).join('');
+
+$('#merch').insertAdjacentHTML('beforeend',[['Hoodie','hoodie','w',1472,2000],['Oversized tee','tee','k',1491,1555],['Shaker','shaker','w',814,1808],['Belt and straps','belt','y',1711,1190],['Gym bag','bag','w',2059,1239]]
+.map(([n,f,c,w,h])=>`<div class="piece ${c}"><div class="box" style="--ar:${w/h}"><img src="a/merch/${f}.webp" alt="${n} with the Yoked branding" width="${w}" height="${h}"></div><p><b>${n}</b><span>Concept design</span></p></div>`).join(''));
+
+for(const b of $$('#colors button')){b.setAttribute('aria-label',`Copy ${$('b',b).textContent} ${b.dataset.c}`);b.onclick=async()=>{const s=$('span',b);try{await navigator.clipboard.writeText(b.dataset.c);s.textContent='Copied'}catch{return}setTimeout(()=>s.textContent=b.dataset.c,1200)}}
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.documentElement.classList.add('js');
+ const L=$('#logo'),B=$('button',L);let egg;
+ if(window.hatch){B.hidden=false;L.classList.add('live');egg=hatch($('canvas',L));B.onclick=egg.play}
+ const seen=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');if(e.target===L&&egg)egg.play();seen.unobserve(e.target)}},{threshold:.45});
+ $$('.m').forEach(e=>seen.observe(e));
+ const drift=$$('[data-drift]'),R=$('#ranks'),big=$$('.stage img'),li=$$('.row li'),name=$('.stage p');
+ let at=-1,due=0;
+ const draw=()=>{due=0;const H=innerHeight;
+  for(const d of drift){const r=d.parentNode.getBoundingClientRect();if(r.bottom>-50&&r.top<H+50)d.style.transform=`translate3d(0,${450+Math.max(-1,Math.min(1,r.top/H))*-420}px,0)`}
+  const r=R.getBoundingClientRect(),n=Math.max(0,Math.min(5,Math.floor(-r.top/(r.height-H)*6.4)));
+  if(n!==at){at=n;big.forEach((e,i)=>e.classList.toggle('on',i===n));li.forEach((e,i)=>e.classList.toggle('on',i<=n));name.textContent=ranks[n]}
+ };
+ const ask=()=>{due||=requestAnimationFrame(draw)};
+ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
+}
+}
+</script>
+</body>
+</html>
